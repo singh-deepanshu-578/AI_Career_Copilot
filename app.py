@@ -121,7 +121,7 @@ def history():
     if not user:
         session.pop("user",None)
         return redirect("/login")
-    reports = db.query(models.Reports).filter_by(user_id=user.id).all()
+    reports = db.query(models.Reports).filter_by(user_id=user.id).order_by(models.Reports.id.desc()).all()
 
     parsed_reports = []
     for r in reports:
