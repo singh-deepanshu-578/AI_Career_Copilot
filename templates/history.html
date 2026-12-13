@@ -8,6 +8,14 @@
 
   <hr />
 
+  <p>
+    <strong>Target Role:</strong> {{ r.result.get("role", "Not specified") }}
+  </p>
+  <p><strong>Resume Preview:</strong></p>
+  <p>{{ r.resume[:150] }}</p>
+
+  <hr />
+
   <h3>Skills</h3>
   <ul>
     {% for s in r.result.get("skills", []) %}

@@ -91,6 +91,7 @@ def dashboard():
         if resume_text and user_goal:
             try:
                 result = analyze_resume(resume_text, user_goal)
+                result["role"] = user_goal
 
                 db = SessionLocal()
                 user  = db.query(models.User).filter_by(email=session["user"]).first()
