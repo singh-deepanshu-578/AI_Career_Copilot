@@ -23,6 +23,7 @@ def home():
 @app.route("/signup", methods=["GET","POST"])
 def signup():
     db=SessionLocal()
+    error=None
 
     if request.method == "POST":
         email = request.form.get("email")
@@ -37,11 +38,13 @@ def signup():
         db.commit()
 
         return redirect("/login")
-    return render_template("signup.html")
+    return render_template("signup.html",error=error)
 
 @app.route("/login", methods=["GET","POST"])
 def login():
     db=SessionLocal()
+    error=None
+
     if request.method == "POST":
         email = request.form.get("email")
         password = request.form.get("password")
@@ -53,7 +56,7 @@ def login():
             return redirect("/dashboard")
         else:
             error = "Invalid Credentials"
-    return render_template("login.html")
+    return render_template("login.html",error=error)
 
 
 @app.route("/dashboard", methods=["GET","POST"])
