@@ -97,5 +97,6 @@ AI_Career_Copilot/
 
 **Deepanshu Singh**
 
-- LinkedIn: [https://linkedin.com](https://linkedin.com)
-- GitHub: [https://github.com](https://github.com)
+- LinkedIn: [https://www.linkedin.com/in/singhdeepanshu578](https://www.linkedin.com/in/singhdeepanshu578)
+- GitHub: [https://github.com/singh-deepanshu-578](https://github.com/singh-deepanshu-578)
+- Portfolio: [https://singh-deepanshu-578.github.io/Portfolio/](https://singh-deepanshu-578.github.io/Portfolio/)
