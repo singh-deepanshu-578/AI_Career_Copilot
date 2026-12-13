@@ -25,20 +25,26 @@ def signup():
     db=SessionLocal()
     error=None
 
-    if request.method == "POST":
-        email = request.form.get("email")
-        password = request.form.get("password")
+    try:
+        if request.method == "POST":
+            email = request.form.get("email", "").strip()
+            password = request.form.get("password", "")
 
-        existing_user = db.query(models.User).filter_by(email=email).first()
-        if existing_user:
-            error = "User already exists"
+            existing_user = db.query(models.User).filter_by(email=email).first()
+            if existing_user:
+                error = "User already exists"
+            else:
+                user = models.User(email=email, password=password)
+                db.add(user)
+                db.commit()
+                return redirect("/login")
+    except Exception as e:
+        db.rollback()
+        error = f"Signup failed: {str(e)}"
+    finally:
+        db.close()
 
-        user = models.User(email=email, password=password)
-        db.add(user)
-        db.commit()
-
-        return redirect("/login")
-    return render_template("signup.html",error=error)
+    return render_template("signup.html", error=error)
 
 @app.route("/login", methods=["GET","POST"])
 def login():
