@@ -214,7 +214,10 @@ footer {
 }
 
 .footer-content p {
-  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 }
 
 .social-links {
