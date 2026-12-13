@@ -7,6 +7,7 @@ import PyPDF2
 import docx
 import json
 from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
 app.secret_key =os.getenv("SECRET_KEY", "fallback-dev-key") 
@@ -67,7 +68,7 @@ def dashboard():
         resume_text = request.form.get("resume")
 
         file = request.files.get("file")
-        if file and file.name !="":
+        if file and file.filename !="":
             if file.filename.endswith(".pdf"):
                 try:
                     pdf_reader = PyPDF2.PdfReader(file)
@@ -116,6 +117,9 @@ def history():
 
     db = SessionLocal()
     user = db.query(models.User).filter_by(email=session["user"]).first()
+    if not user:
+        session.pop("user",None)
+        return redirect("/login")
     reports = db.query(models.Reports).filter_by(user_id=user.id).all()
 
     parsed_reports = []
