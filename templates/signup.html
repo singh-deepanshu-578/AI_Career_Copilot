@@ -19,6 +19,20 @@
       />
       <p class="sub-text">Use atleast 6 characters</p>
       <button type="submit">Sign up</button>
+      {% if error %}
+      <p
+        style="
+          color: #dc2626;
+          background: #fee2e2;
+          padding: 10px;
+          border-radius: 6px;
+          margin-bottom: 15px;
+          font-size: 14px;
+        "
+      >
+        {{ error }}
+      </p>
+      {% endif %}
     </form>
     <p class="switch-auth">
       Already have an account? <a href="/login">Login</a>

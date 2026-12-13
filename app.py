@@ -30,7 +30,7 @@ def signup():
 
         existing_user = db.query(models.User).filter_by(email=email).first()
         if existing_user:
-            return "User already exists"
+            error = "User already exists"
 
         user = models.User(email=email, password=password)
         db.add(user)
@@ -52,7 +52,7 @@ def login():
             session["user"]=user.email
             return redirect("/dashboard")
         else:
-            return "Invalid Credentials"
+            error = "Invalid Credentials"
     return render_template("login.html")
 
 
